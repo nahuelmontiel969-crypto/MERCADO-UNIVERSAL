@@ -2,573 +2,526 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071629">
-  <meta name="description" content="MERCADO UNIVERSAL: comprá y vendé en tu localidad.">
-  <title>MERCADO UNIVERSAL | Tu mercado local</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071629">
+<meta name="description" content="Mercado Universal: comprá, vendé y revendé en tu localidad.">
+<title>MERCADO UNIVERSAL | Tu mercado local</title>
 
-  <style>
-    :root {
-      --fondo: #071629;
-      --panel: #102744;
-      --panel2: #163451;
-      --dorado: #e8bd61;
-      --blanco: #ffffff;
-      --suave: #b9c6d6;
-      --borde: rgba(255,255,255,.12);
-      --verde: #28a879;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--blanco);
-      background: var(--fondo);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.5;
-    }
-
-    button, input, select, textarea { font: inherit; }
-
-    button, a, select {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .contenedor {
-      width: min(1050px, 92%);
-      margin: auto;
-    }
-
-    header {
-      padding: 18px 0 45px;
-      background:
-        radial-gradient(ellipse at 80% 10%, #205174 0%, transparent 45%),
-        linear-gradient(145deg, #071629, #102d4c);
-      border-bottom: 1px solid var(--borde);
-    }
-
-    .barra {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .marca {
-      color: var(--dorado);
-      font-weight: 900;
-      letter-spacing: 2px;
-      font-size: 16px;
-    }
-
-    select, input, textarea {
-      width: 100%;
-      padding: 13px;
-      color: white;
-      background: var(--panel);
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-    }
-
-    select option { background: var(--panel); }
-
-    .selector-localidad {
-      width: auto;
-      max-width: 190px;
-      border-color: var(--dorado);
-    }
-
-    .portada {
-      text-align: center;
-      padding: 55px 0 15px;
-    }
-
-    .localidad {
-      color: var(--dorado);
-      font-weight: bold;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      color: var(--dorado);
-      font-size: clamp(45px, 12vw, 78px);
-      letter-spacing: 3px;
-      line-height: 1.1;
-      margin: 8px 0;
-    }
-
-    .portada p {
-      color: #d2dce8;
-      max-width: 560px;
-      margin: 15px auto 25px;
-      font-size: 18px;
-    }
-
-    .acciones {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      max-width: 570px;
-      margin: 25px auto 0;
-    }
-
-    .boton {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 52px;
-      padding: 13px 20px;
-      border: 0;
-      border-radius: 13px;
-      background: var(--dorado);
-      color: #17263a;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .boton.secundario {
-      color: white;
-      background: var(--panel2);
-      border: 1px solid var(--dorado);
-    }
-
-    main { padding: 35px 0 60px; }
-
-    section { margin-bottom: 40px; }
-
-    h2 {
-      font-size: clamp(24px, 5vw, 31px);
-      margin: 0 0 7px;
-    }
-
-    .subtexto { color: var(--suave); }
-
-    .herramientas {
-      display: grid;
-      grid-template-columns: 1fr 190px;
-      gap: 10px;
-      margin: 18px 0;
-    }
-
-    .productos {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .producto {
-      overflow: hidden;
-      background: var(--panel);
-      border: 1px solid var(--borde);
-      border-radius: 17px;
-    }
-
-    .producto-imagen {
-      display: grid;
-      place-items: center;
-      min-height: 125px;
-      background: linear-gradient(140deg, #183d5c, #244c68);
-      font-size: 52px;
-    }
-
-    .producto-info { padding: 16px; }
-
-    .producto-info h3 { margin: 5px 0; }
-
-    .producto-info p {
-      color: var(--suave);
-      font-size: 14px;
-    }
-
-    .precio {
-      color: var(--dorado);
-      font-size: 21px;
-      font-weight: 900;
-      margin: 10px 0;
-    }
-
-    .producto .boton {
-      width: 100%;
-      min-height: 43px;
-    }
-
-    .vendedor {
-      display: none;
-      padding: 22px;
-      background: var(--panel);
-      border: 1px solid var(--dorado);
-      border-radius: 18px;
-    }
-
-    .vendedor.visible { display: block; }
-
-    .campo { margin: 13px 0; }
-
-    .campo label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: bold;
-    }
-
-    textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
-
-    .vacio {
-      padding: 28px;
-      text-align: center;
-      color: var(--suave);
-      background: var(--panel);
-      border-radius: 15px;
-      grid-column: 1 / -1;
-    }
-
-    .aviso {
-      padding: 15px;
-      color: #f7e8c6;
-      background: rgba(232,189,97,.08);
-      border: 1px solid rgba(232,189,97,.3);
-      border-radius: 13px;
-      font-size: 14px;
-    }
-
-    footer {
-      padding: 25px 0;
-      text-align: center;
-      color: var(--suave);
-      border-top: 1px solid var(--borde);
-      font-size: 13px;
-    }
-
-    footer strong { color: var(--dorado); }
-
-    #mensaje {
-      position: fixed;
-      left: 50%;
-      bottom: 18px;
-      z-index: 10;
-      width: min(90%, 420px);
-      padding: 14px;
-      color: white;
-      background: #183451;
-      border: 1px solid var(--dorado);
-      border-radius: 12px;
-      text-align: center;
-      transform: translate(-50%, 150%);
-      transition: transform .2s;
-    }
-
-    #mensaje.visible { transform: translate(-50%, 0); }
-
-    @media(max-width: 700px) {
-      .productos { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media(max-width: 480px) {
-      .productos, .acciones, .herramientas {
-        grid-template-columns: 1fr;
-      }
-
-      .selector-localidad { max-width: 155px; }
-      .portada { padding-top: 38px; }
-    }
-  </style>
+<style>
+:root {
+  --fondo:#071629;
+  --panel:#102744;
+  --panel2:#163451;
+  --dorado:#e8bd61;
+  --blanco:#fff;
+  --suave:#b9c6d6;
+  --borde:rgba(255,255,255,.12);
+  --verde:#28a879;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--blanco);background:var(--fondo);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.5
+}
+button,input,select,textarea{font:inherit}
+.contenedor{width:min(1050px,92%);margin:auto}
+header{
+  padding:18px 0 45px;
+  background:radial-gradient(ellipse at 80% 10%,#205174 0%,transparent 45%),
+  linear-gradient(145deg,#071629,#102d4c);
+  border-bottom:1px solid var(--borde)
+}
+.barra{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap
+}
+.marca{color:var(--dorado);font-weight:900;letter-spacing:2px}
+select,input,textarea{
+  width:100%;padding:13px;color:white;background:var(--panel);
+  border:1px solid var(--borde);border-radius:12px
+}
+select option{background:var(--panel)}
+.selector-localidad{width:auto;max-width:190px;border-color:var(--dorado)}
+.portada{text-align:center;padding:55px 0 15px}
+.localidad{
+  color:var(--dorado);font-weight:bold;letter-spacing:3px;
+  text-transform:uppercase
+}
+h1{
+  color:var(--dorado);font-size:clamp(45px,12vw,78px);
+  letter-spacing:3px;line-height:1.1;margin:8px 0
+}
+.portada p{
+  color:#d2dce8;max-width:560px;margin:15px auto 25px;font-size:18px
+}
+.acciones{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:14px;max-width:570px;margin:25px auto 0
+}
+.boton{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:13px 20px;border:0;border-radius:13px;
+  background:var(--dorado);color:#17263a;font-weight:800;
+  cursor:pointer;text-decoration:none
+}
+.boton.secundario{
+  color:white;background:var(--panel2);border:1px solid var(--dorado)
+}
+main{padding:35px 0 60px}
+section{margin-bottom:40px}
+h2{font-size:clamp(24px,5vw,31px);margin:0 0 7px}
+.subtexto{color:var(--suave)}
+.herramientas{
+  display:grid;grid-template-columns:1fr 190px;
+  gap:10px;margin:18px 0
+}
+.productos{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px
+}
+.producto{
+  overflow:hidden;background:var(--panel);
+  border:1px solid var(--borde);border-radius:17px
+}
+.producto-imagen{
+  display:grid;place-items:center;min-height:180px;
+  background:linear-gradient(140deg,#183d5c,#244c68);
+  font-size:52px;overflow:hidden
+}
+.producto-imagen img{
+  width:100%;height:190px;object-fit:contain
+}
+.producto-info{padding:16px}
+.producto-info h3{margin:5px 0}
+.producto-info p{color:var(--suave);font-size:14px}
+.precio{
+  color:var(--dorado);font-size:21px;font-weight:900;margin:10px 0
+}
+.producto .boton{width:100%;min-height:43px}
+.vendedor{
+  display:none;padding:22px;background:var(--panel);
+  border:1px solid var(--dorado);border-radius:18px
+}
+.vendedor.visible{display:block}
+.campo{margin:13px 0}
+.campo label{display:block;margin-bottom:6px;font-weight:bold}
+textarea{min-height:90px;resize:vertical}
+input[type=file]{padding:12px}
+.vista-previa{
+  display:none;width:100%;max-height:230px;
+  object-fit:contain;border-radius:12px;margin-top:10px;
+  background:#183451
+}
+.vacio{
+  padding:28px;text-align:center;color:var(--suave);
+  background:var(--panel);border-radius:15px;grid-column:1/-1
+}
+.aviso{
+  padding:15px;color:#f7e8c6;background:rgba(232,189,97,.08);
+  border:1px solid rgba(232,189,97,.3);border-radius:13px;font-size:14px
+}
+footer{
+  padding:25px 0;text-align:center;color:var(--suave);
+  border-top:1px solid var(--borde);font-size:13px
+}
+footer strong{color:var(--dorado)}
+#mensaje{
+  position:fixed;left:50%;bottom:18px;z-index:10;
+  width:min(90%,420px);padding:14px;color:white;
+  background:#183451;border:1px solid var(--dorado);
+  border-radius:12px;text-align:center;
+  transform:translate(-50%,150%);transition:transform .2s
+}
+#mensaje.visible{transform:translate(-50%,0)}
+@media(max-width:700px){
+  .productos{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+  .productos,.acciones,.herramientas{grid-template-columns:1fr}
+  .selector-localidad{max-width:155px}
+  .portada{padding-top:38px}
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <div class="contenedor">
-      <div class="barra">
-        <div class="marca">MERCADO UNIVERSAL</div>
+<header>
+<div class="contenedor">
+  <div class="barra">
+    <div class="marca">MERCADO UNIVERSAL</div>
+    <label>
+      <span class="subtexto">Tu localidad:</span>
+      <select id="localidad" class="selector-localidad">
+        <option>Virrey del Pino</option>
+        <option>González Catán</option>
+        <option>Laferrere</option>
+        <option>Isidro Casanova</option>
+        <option>Rafael Castillo</option>
+        <option>San Justo</option>
+      </select>
+    </label>
+  </div>
 
-        <label>
-          <span class="subtexto">Tu localidad:</span>
-          <select id="localidad" class="selector-localidad">
-            <option>Virrey del Pino</option>
-            <option>González Catán</option>
-            <option>Laferrere</option>
-            <option>Isidro Casanova</option>
-            <option>Rafael Castillo</option>
-            <option>San Justo</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="portada">
-        <div class="localidad" id="tituloLocalidad">VIRREY DEL PINO</div>
-        <h1>MERCADO</h1>
-        <p>Tu mercado, tus vendedores y tus oportunidades. Todo en un mismo lugar.</p>
-
-        <div class="acciones">
-          <a class="boton" href="#catalogo">🛍️ COMPRAR</a>
-          <button class="boton secundario" id="abrirVendedor">🏪 VENDER</button>
-        </div>
-      </div>
+  <div class="portada">
+    <div class="localidad" id="tituloLocalidad">VIRREY DEL PINO</div>
+    <h1>MERCADO</h1>
+    <p>Tu mercado, tus vendedores y tus oportunidades. Todo en un mismo lugar.</p>
+    <div class="acciones">
+      <a class="boton" href="#catalogo">🛍️ COMPRAR</a>
+      <button class="boton secundario" id="abrirVendedor">🏪 VENDER</button>
     </div>
-  </header>
+  </div>
+</div>
+</header>
 
-  <main class="contenedor">
+<main class="contenedor">
 
-    <section id="panelVendedor" class="vendedor">
-      <h2>Publicá tu producto</h2>
-      <p class="subtexto">Completá los datos para crear una publicación de prueba.</p>
+<section id="panelVendedor" class="vendedor">
+  <h2>Publicá tu producto</h2>
+  <p class="subtexto">Completá los datos y agregá una fotografía.</p>
 
-      <form id="formularioProducto">
-        <div class="campo">
-          <label for="nombre">Nombre del producto</label>
-          <input id="nombre" maxlength="70" required placeholder="Ej.: Remera negra">
-        </div>
+  <form id="formularioProducto">
 
-        <div class="campo">
-          <label for="precio">Precio en pesos argentinos</label>
-          <input id="precio" type="number" min="1" step="1" required placeholder="Ej.: 15000">
-        </div>
-
-        <div class="campo">
-          <label for="categoria">Categoría</label>
-          <select id="categoria" required>
-            <option value="">Elegí una categoría</option>
-            <option value="hogar">Hogar</option>
-            <option value="ropa">Ropa</option>
-            <option value="belleza">Belleza</option>
-            <option value="alimentos">Alimentos</option>
-            <option value="otros">Otros</option>
-          </select>
-        </div>
-
-        <div class="campo">
-          <label for="descripcion">Descripción</label>
-          <textarea id="descripcion" maxlength="300" placeholder="Contá brevemente cómo es tu producto"></textarea>
-        </div>
-
-        <button class="boton" type="submit">PUBLICAR PRODUCTO</button>
-        <button class="boton secundario" type="button" id="cerrarVendedor">CANCELAR</button>
-      </form>
-    </section>
-
-    <section id="catalogo">
-      <h2>Productos de tu mercado</h2>
-      <p class="subtexto">Buscá lo que necesitás o descubrí nuevas publicaciones.</p>
-
-      <div class="herramientas">
-        <input id="busqueda" type="search" placeholder="¿Qué estás buscando?">
-        <select id="filtro">
-          <option value="todas">Todas las categorías</option>
-          <option value="hogar">Hogar</option>
-          <option value="ropa">Ropa</option>
-          <option value="belleza">Belleza</option>
-          <option value="alimentos">Alimentos</option>
-          <option value="otros">Otros</option>
-        </select>
-      </div>
-
-      <div class="productos" id="listaProductos"></div>
-    </section>
-
-    <section>
-      <div class="aviso">
-        <strong>Primera versión de prueba:</strong>
-        las publicaciones se guardan únicamente en este navegador.
-        Todavía no se comparten con otros usuarios ni se procesan compras o pagos reales.
-      </div>
-    </section>
-
-    <section>
-      <h2>Un mercado que crece con vos</h2>
-      <p class="subtexto">
-        Más adelante vas a poder revender productos, repartir pedidos,
-        administrar tus ventas y consultar tus ganancias desde una misma cuenta.
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="contenedor">
-      <strong>MERCADO UNIVERSAL</strong>
-      <p>Una red. Muchas localidades. Oportunidades conectadas.</p>
+    <div class="campo">
+      <label for="nombre">Nombre del producto</label>
+      <input id="nombre" maxlength="70" required placeholder="Ej.: Remera negra">
     </div>
-  </footer>
 
-  <div id="mensaje" role="status" aria-live="polite"></div>
+    <div class="campo">
+      <label for="precio">Precio en pesos argentinos</label>
+      <input id="precio" type="number" min="1" step="1" required placeholder="Ej.: 15000">
+    </div>
 
-  <script>
-    (() => {
-      "use strict";
+    <div class="campo">
+      <label for="categoria">Categoría</label>
+      <select id="categoria" required>
+        <option value="">Elegí una categoría</option>
+        <option value="hogar">Hogar</option>
+        <option value="ropa">Ropa</option>
+        <option value="belleza">Belleza</option>
+        <option value="alimentos">Alimentos</option>
+        <option value="otros">Otros</option>
+      </select>
+    </div>
 
-      const $ = id => document.getElementById(id);
+    <div class="campo">
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" maxlength="300" placeholder="Contá cómo es tu producto"></textarea>
+    </div>
 
-      const localidad = $("localidad");
-      const tituloLocalidad = $("tituloLocalidad");
-      const panelVendedor = $("panelVendedor");
-      const formulario = $("formularioProducto");
-      const lista = $("listaProductos");
-      const busqueda = $("busqueda");
-      const filtro = $("filtro");
-      const mensaje = $("mensaje");
+    <div class="campo">
+      <label for="imagen">📷 Fotografía del producto</label>
+      <input id="imagen" type="file" accept="image/jpeg,image/png,image/webp">
+      <p class="subtexto">Formatos JPG, PNG y WEBP. Máximo 300 KB.</p>
+      <img id="vistaPrevia" class="vista-previa" alt="Vista previa">
+    </div>
 
-      let publicaciones = [];
+    <button class="boton" type="submit">PUBLICAR PRODUCTO</button>
+    <button class="boton secundario" type="button" id="cerrarVendedor">CANCELAR</button>
+  </form>
+</section>
 
-      try {
-        publicaciones = JSON.parse(
-          localStorage.getItem("mu_publicaciones") || "[]"
-        );
+<section id="catalogo">
+  <h2>Productos de tu mercado</h2>
+  <p class="subtexto">Buscá lo que necesitás o descubrí nuevas publicaciones.</p>
 
-        if (!Array.isArray(publicaciones)) publicaciones = [];
-      } catch {
-        publicaciones = [];
-      }
+  <div class="herramientas">
+    <input id="busqueda" type="search" placeholder="¿Qué estás buscando?">
+    <select id="filtro">
+      <option value="todas">Todas las categorías</option>
+      <option value="hogar">Hogar</option>
+      <option value="ropa">Ropa</option>
+      <option value="belleza">Belleza</option>
+      <option value="alimentos">Alimentos</option>
+      <option value="otros">Otros</option>
+    </select>
+  </div>
 
-      function avisar(texto) {
-        mensaje.textContent = texto;
-        mensaje.classList.add("visible");
+  <div class="productos" id="listaProductos"></div>
+</section>
 
-        clearTimeout(avisar.temporizador);
-        avisar.temporizador = setTimeout(() => {
-          mensaje.classList.remove("visible");
-        }, 3000);
-      }
+<section>
+  <div class="aviso">
+    <strong>Versión de prueba:</strong>
+    las publicaciones se guardan en el navegador de este dispositivo.
+    Las fotografías todavía no se comparten entre vendedores.
+    Las compras y los pagos reales aún no están habilitados.
+  </div>
+</section>
 
-      function guardar() {
-        try {
-          localStorage.setItem(
-            "mu_publicaciones",
-            JSON.stringify(publicaciones)
-          );
-          return true;
-        } catch {
-          avisar("No se pudo guardar. Revisá el espacio del navegador.");
-          return false;
-        }
-      }
+<section>
+  <h2>Un mercado que crece con vos</h2>
+  <p class="subtexto">
+    Próximamente: revendedores, repartidores, cuentas de vendedores,
+    administración de ventas, ganancias y pagos.
+  </p>
+</section>
 
-      function escapar(texto) {
-        return String(texto).replace(/[&<>"']/g, caracter => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;"
-        })[caracter]);
-      }
+</main>
 
-      function dibujarProductos() {
-        const termino = busqueda.value.trim().toLocaleLowerCase("es-AR");
-        const categoria = filtro.value;
+<footer>
+<div class="contenedor">
+  <strong>MERCADO UNIVERSAL</strong>
+  <p>Una red. Muchas localidades. Oportunidades conectadas.</p>
+</div>
+</footer>
 
-        const resultados = publicaciones.filter(producto => {
-          const coincideTexto =
-            producto.nombre.toLocaleLowerCase("es-AR").includes(termino) ||
-            producto.descripcion.toLocaleLowerCase("es-AR").includes(termino);
+<div id="mensaje" role="status" aria-live="polite"></div>
 
-          const coincideCategoria =
-            categoria === "todas" || producto.categoria === categoria;
+<script>
+(() => {
+"use strict";
 
-          const coincideLocalidad =
-            producto.localidad === localidad.value;
+const $ = id => document.getElementById(id);
 
-          return coincideTexto && coincideCategoria && coincideLocalidad;
-        });
+const localidad = $("localidad");
+const tituloLocalidad = $("tituloLocalidad");
+const panelVendedor = $("panelVendedor");
+const formulario = $("formularioProducto");
+const lista = $("listaProductos");
+const busqueda = $("busqueda");
+const filtro = $("filtro");
+const mensaje = $("mensaje");
+const campoImagen = $("imagen");
+const vistaPrevia = $("vistaPrevia");
 
-        if (!resultados.length) {
-          lista.innerHTML = `
-            <div class="vacio">
-              Todavía no hay publicaciones en esta localidad.
-              <br>¡Podés ser de los primeros en vender!
-            </div>`;
-          return;
-        }
+let imagenSeleccionada = "";
+let publicaciones = [];
 
-        lista.innerHTML = resultados.map(producto => `
-          <article class="producto">
-            <div class="producto-imagen" aria-hidden="true">🛍️</div>
-            <div class="producto-info">
-              <h3>${escapar(producto.nombre)}</h3>
-              <p>${escapar(producto.descripcion || "Producto publicado en el mercado local.")}</p>
-              <div class="precio">
-                ${Number(producto.precio).toLocaleString("es-AR", {
-                  style: "currency",
-                  currency: "ARS",
-                  maximumFractionDigits: 0
-                })}
-              </div>
-              <button class="boton secundario" type="button"
-                data-comprar="${escapar(producto.id)}">
-                Consultar producto
-              </button>
-            </div>
-          </article>
-        `).join("");
-      }
+try {
+  publicaciones = JSON.parse(
+    localStorage.getItem("mu_publicaciones") || "[]"
+  );
+  if (!Array.isArray(publicaciones)) publicaciones = [];
+} catch {
+  publicaciones = [];
+}
 
-      $("abrirVendedor").addEventListener("click", () => {
-        panelVendedor.classList.add("visible");
-        panelVendedor.scrollIntoView({ behavior: "smooth" });
-      });
+function avisar(texto) {
+  mensaje.textContent = texto;
+  mensaje.classList.add("visible");
+  clearTimeout(avisar.temporizador);
+  avisar.temporizador = setTimeout(() => {
+    mensaje.classList.remove("visible");
+  }, 3500);
+}
 
-      $("cerrarVendedor").addEventListener("click", () => {
-        panelVendedor.classList.remove("visible");
-      });
+function guardar() {
+  try {
+    localStorage.setItem(
+      "mu_publicaciones",
+      JSON.stringify(publicaciones)
+    );
+    return true;
+  } catch {
+    avisar("No se pudo guardar. El almacenamiento del navegador está lleno.");
+    return false;
+  }
+}
 
-      localidad.addEventListener("change", () => {
-        tituloLocalidad.textContent =
-          localidad.value.toLocaleUpperCase("es-AR");
-        dibujarProductos();
-      });
+function escapar(texto) {
+  return String(texto ?? "").replace(/[&<>"']/g, caracter => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[caracter]);
+}
 
-      busqueda.addEventListener("input", dibujarProductos);
-      filtro.addEventListener("change", dibujarProductos);
+function dibujarProductos() {
+  const termino = busqueda.value.trim().toLocaleLowerCase("es-AR");
+  const categoria = filtro.value;
 
-      formulario.addEventListener("submit", evento => {
-        evento.preventDefault();
+  const resultados = publicaciones.filter(producto => {
+    const nombre = String(producto.nombre || "");
+    const descripcion = String(producto.descripcion || "");
 
-        const nombre = $("nombre").value.trim();
-        const precio = Number($("precio").value);
-        const categoria = $("categoria").value;
-        const descripcion = $("descripcion").value.trim();
+    const coincideTexto =
+      nombre.toLocaleLowerCase("es-AR").includes(termino) ||
+      descripcion.toLocaleLowerCase("es-AR").includes(termino);
 
-        if (!nombre || !Number.isFinite(precio) || precio <= 0 || !categoria) {
-          avisar("Revisá los datos del producto.");
-          return;
-        }
+    const coincideCategoria =
+      categoria === "todas" || producto.categoria === categoria;
 
-        const producto = {
-          id: Date.now().toString(),
-          nombre,
-          precio,
-          categoria,
-          descripcion,
-          localidad: localidad.value
-        };
+    const coincideLocalidad =
+      producto.localidad === localidad.value;
 
-        publicaciones.unshift(producto);
+    return coincideTexto && coincideCategoria && coincideLocalidad;
+  });
 
-        if (!guardar()) {
-          publicaciones.shift();
-          return;
-        }
+  if (!resultados.length) {
+    lista.innerHTML = `
+      <div class="vacio">
+        Todavía no hay publicaciones en esta localidad.
+        <br>¡Podés ser de los primeros en vender!
+      </div>`;
+    return;
+  }
 
-        formulario.reset();
-        panelVendedor.classList.remove("visible");
-        dibujarProductos();
-        avisar("¡Producto publicado en este navegador!");
-        $("catalogo").scrollIntoView({ behavior: "smooth" });
-      });
+  lista.innerHTML = resultados.map(producto => {
+    const imagen = typeof producto.imagen === "string" &&
+      /^data:image\/(jpeg|png|webp);base64,/i.test(producto.imagen)
+      ? `<img src="${escapar(producto.imagen)}"
+           alt="${escapar(producto.nombre)}">`
+      : "🛍️";
 
-      lista.addEventListener("click", evento => {
-        const boton = evento.target.closest("[data-comprar]");
-        if (!boton) return;
+    return `
+      <article class="producto">
+        <div class="producto-imagen">${imagen}</div>
+        <div class="producto-info">
+          <h3>${escapar(producto.nombre)}</h3>
+          <p>${escapar(producto.descripcion || "Producto publicado en el mercado local.")}</p>
+          <div class="precio">
+            ${Number(producto.precio).toLocaleString("es-AR", {
+              style:"currency",
+              currency:"ARS",
+              maximumFractionDigits:0
+            })}
+          </div>
+          <button class="boton secundario" type="button"
+            data-comprar="${escapar(producto.id)}">
+            Consultar producto
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
 
-        avisar("La consulta y compra real se habilitarán en la próxima etapa.");
-      });
+$("abrirVendedor").addEventListener("click", () => {
+  panelVendedor.classList.add("visible");
+  panelVendedor.scrollIntoView({behavior:"smooth"});
+});
 
-      dibujarProductos();
-    })();
-  </script>
+$("cerrarVendedor").addEventListener("click", () => {
+  panelVendedor.classList.remove("visible");
+});
+
+localidad.addEventListener("change", () => {
+  tituloLocalidad.textContent =
+    localidad.value.toLocaleUpperCase("es-AR");
+  dibujarProductos();
+});
+
+busqueda.addEventListener("input", dibujarProductos);
+filtro.addEventListener("change", dibujarProductos);
+
+// Selección y vista previa de fotografías.
+campoImagen.addEventListener("change", () => {
+  const archivo = campoImagen.files[0];
+
+  imagenSeleccionada = "";
+  vistaPrevia.removeAttribute("src");
+  vistaPrevia.style.display = "none";
+
+  if (!archivo) return;
+
+  const tiposPermitidos = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!tiposPermitidos.includes(archivo.type)) {
+    avisar("Formato no válido. Usá JPG, PNG o WEBP.");
+    campoImagen.value = "";
+    return;
+  }
+
+  if (archivo.size > 300 * 1024) {
+    avisar("La fotografía supera los 300 KB.");
+    campoImagen.value = "";
+    return;
+  }
+
+  const lector = new FileReader();
+
+  lector.onload = () => {
+    if (typeof lector.result !== "string") {
+      avisar("No se pudo procesar la fotografía.");
+      return;
+    }
+
+    imagenSeleccionada = lector.result;
+    vistaPrevia.src = imagenSeleccionada;
+    vistaPrevia.style.display = "block";
+  };
+
+  lector.onerror = () => {
+    avisar("No se pudo leer la fotografía.");
+  };
+
+  lector.readAsDataURL(archivo);
+});
+
+// Publicación de productos.
+formulario.addEventListener("submit", evento => {
+  evento.preventDefault();
+
+  const nombre = $("nombre").value.trim();
+  const precio = Number($("precio").value);
+  const categoria = $("categoria").value;
+  const descripcion = $("descripcion").value.trim();
+
+  if (!nombre || !Number.isFinite(precio) ||
+      precio <= 0 || !categoria) {
+    avisar("Revisá los datos del producto.");
+    return;
+  }
+
+  if (campoImagen.files.length && !imagenSeleccionada) {
+    avisar("Esperá a que termine de cargar la fotografía.");
+    return;
+  }
+
+  const producto = {
+    id: Date.now().toString() + Math.random().toString(36).slice(2,7),
+    nombre,
+    precio,
+    categoria,
+    descripcion,
+    imagen: imagenSeleccionada,
+    localidad: localidad.value
+  };
+
+  publicaciones.unshift(producto);
+
+  if (!guardar()) {
+    publicaciones.shift();
+    return;
+  }
+
+  formulario.reset();
+  imagenSeleccionada = "";
+  vistaPrevia.removeAttribute("src");
+  vistaPrevia.style.display = "none";
+
+  panelVendedor.classList.remove("visible");
+  dibujarProductos();
+
+  avisar("¡Producto publicado correctamente en este navegador!");
+
+  $("catalogo").scrollIntoView({behavior:"smooth"});
+});
+
+// Consulta de productos.
+lista.addEventListener("click", evento => {
+  const boton = evento.target.closest("[data-comprar]");
+  if (!boton) return;
+
+  const producto = publicaciones.find(
+    p => p.id === boton.dataset.comprar
+  );
+
+  if (!producto) return;
+
+  avisar("La compra y consulta entre usuarios se habilitarán en la próxima etapa.");
+});
+
+dibujarProductos();
+
+})();
+</script>
 </body>
 </html>
