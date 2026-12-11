@@ -5,342 +5,291 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071629">
-  <meta name="description" content="MERCADO: una red de mercados locales para comprar, vender, revender y repartir.">
-  <title>MERCADO | Tu mercado, conectado</title>
+  <meta name="description" content="MERCADO UNIVERSAL: comprá y vendé en tu localidad.">
+  <title>MERCADO UNIVERSAL | Tu mercado local</title>
+
   <style>
     :root {
-      --navy: #071629;
-      --navy2: #102744;
-      --gold: #e8bd61;
-      --gold-light: #f6dda0;
-      --green: #27a879;
-      --white: #fff;
-      --muted: #aab7c8;
-      --surface: #11243b;
-      --line: rgba(255,255,255,.11);
-      --radius: 18px;
+      --fondo: #071629;
+      --panel: #102744;
+      --panel2: #163451;
+      --dorado: #e8bd61;
+      --blanco: #ffffff;
+      --suave: #b9c6d6;
+      --borde: rgba(255,255,255,.12);
+      --verde: #28a879;
     }
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
-      color: var(--white);
-      background: var(--navy);
+      color: var(--blanco);
+      background: var(--fondo);
       font-family: Arial, Helvetica, sans-serif;
       line-height: 1.5;
     }
 
-    button, input, select { font: inherit; }
+    button, input, select, textarea { font: inherit; }
 
     button, a, select {
       -webkit-tap-highlight-color: transparent;
     }
 
-    button:focus-visible, a:focus-visible,
-    input:focus-visible, select:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 3px;
-    }
-
-    .container {
-      width: min(1100px, 92%);
+    .contenedor {
+      width: min(1050px, 92%);
       margin: auto;
     }
 
     header {
-      position: relative;
-      overflow: hidden;
-      padding: 18px 0 54px;
+      padding: 18px 0 45px;
       background:
-        radial-gradient(ellipse at 80% 10%, rgba(35,111,151,.35), transparent 45%),
+        radial-gradient(ellipse at 80% 10%, #205174 0%, transparent 45%),
         linear-gradient(145deg, #071629, #102d4c);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--borde);
     }
 
-    .topbar {
+    .barra {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
 
-    .brand {
-      color: var(--gold);
+    .marca {
+      color: var(--dorado);
       font-weight: 900;
-      letter-spacing: 3px;
-      font-size: 15px;
+      letter-spacing: 2px;
+      font-size: 16px;
     }
 
-    .location-select {
+    select, input, textarea {
+      width: 100%;
+      padding: 13px;
       color: white;
-      background: #183451;
-      border: 1px solid rgba(232,189,97,.55);
+      background: var(--panel);
+      border: 1px solid var(--borde);
       border-radius: 12px;
-      padding: 11px 12px;
-      max-width: 100%;
     }
 
-    .hero {
+    select option { background: var(--panel); }
+
+    .selector-localidad {
+      width: auto;
+      max-width: 190px;
+      border-color: var(--dorado);
+    }
+
+    .portada {
       text-align: center;
-      padding: 48px 0 8px;
+      padding: 55px 0 15px;
     }
 
-    .locality {
-      color: var(--gold-light);
-      font-size: clamp(14px, 3vw, 19px);
-      font-weight: 700;
-      letter-spacing: 4px;
+    .localidad {
+      color: var(--dorado);
+      font-weight: bold;
+      letter-spacing: 3px;
       text-transform: uppercase;
     }
 
     h1 {
-      margin: 2px 0 10px;
-      color: var(--gold);
-      font-size: clamp(48px, 12vw, 82px);
-      letter-spacing: 5px;
-      line-height: 1.05;
+      color: var(--dorado);
+      font-size: clamp(45px, 12vw, 78px);
+      letter-spacing: 3px;
+      line-height: 1.1;
+      margin: 8px 0;
     }
 
-    .hero p {
-      max-width: 610px;
-      margin: 15px auto 24px;
+    .portada p {
       color: #d2dce8;
-      font-size: 17px;
+      max-width: 560px;
+      margin: 15px auto 25px;
+      font-size: 18px;
     }
 
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
+    .acciones {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 570px;
+      margin: 25px auto 0;
     }
 
-    .btn {
+    .boton {
       display: inline-flex;
-      justify-content: center;
       align-items: center;
-      min-height: 48px;
-      padding: 12px 20px;
+      justify-content: center;
+      min-height: 52px;
+      padding: 13px 20px;
       border: 0;
-      border-radius: 12px;
-      background: var(--gold);
-      color: #182337;
+      border-radius: 13px;
+      background: var(--dorado);
+      color: #17263a;
       font-weight: 800;
-      text-decoration: none;
       cursor: pointer;
+      text-decoration: none;
     }
 
-    .btn.secondary {
+    .boton.secundario {
       color: white;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,.35);
+      background: var(--panel2);
+      border: 1px solid var(--dorado);
     }
 
-    main { padding: 30px 0 55px; }
+    main { padding: 35px 0 60px; }
 
-    section { margin: 0 0 42px; }
-
-    .section-heading {
-      margin-bottom: 18px;
-    }
+    section { margin-bottom: 40px; }
 
     h2 {
+      font-size: clamp(24px, 5vw, 31px);
       margin: 0 0 7px;
-      font-size: clamp(23px, 5vw, 30px);
     }
 
-    .subtext { color: var(--muted); margin: 0; }
+    .subtexto { color: var(--suave); }
 
-    .roles {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 13px;
-    }
-
-    .role {
-      min-height: 145px;
-      padding: 20px 12px;
-      text-align: center;
-      color: white;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: transform .15s, border-color .15s;
-    }
-
-    .role:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-    }
-
-    .role .symbol {
-      display: block;
-      font-size: 31px;
-      margin-bottom: 8px;
-    }
-
-    .role strong { display: block; font-size: 17px; }
-    .role small { color: var(--muted); }
-
-    .notice {
-      padding: 15px 17px;
-      color: #f7e8c6;
-      background: rgba(232,189,97,.09);
-      border: 1px solid rgba(232,189,97,.3);
-      border-radius: 14px;
-    }
-
-    .catalog-tools {
+    .herramientas {
       display: grid;
       grid-template-columns: 1fr 190px;
       gap: 10px;
       margin: 18px 0;
     }
 
-    .catalog-tools input,
-    .catalog-tools select {
-      width: 100%;
-      min-height: 48px;
-      padding: 12px;
-      color: white;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-
-    .catalog-tools input::placeholder { color: #aab7c8; }
-
-    .products {
+    .productos {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 15px;
     }
 
-    .product {
+    .producto {
       overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--borde);
+      border-radius: 17px;
     }
 
-    .product-art {
+    .producto-imagen {
       display: grid;
       place-items: center;
-      min-height: 135px;
+      min-height: 125px;
       background: linear-gradient(140deg, #183d5c, #244c68);
       font-size: 52px;
     }
 
-    .product-info { padding: 16px; }
-    .product-info h3 { margin: 0 0 5px; }
-    .product-info p { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
-    .sample-label { color: var(--gold-light); font-size: 12px; font-weight: 700; }
+    .producto-info { padding: 16px; }
 
-    .product button {
+    .producto-info h3 { margin: 5px 0; }
+
+    .producto-info p {
+      color: var(--suave);
+      font-size: 14px;
+    }
+
+    .precio {
+      color: var(--dorado);
+      font-size: 21px;
+      font-weight: 900;
+      margin: 10px 0;
+    }
+
+    .producto .boton {
       width: 100%;
-      min-height: 42px;
-      color: #c8d2df;
-      background: #263a50;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      cursor: not-allowed;
+      min-height: 43px;
     }
 
-    .empty {
+    .vendedor {
       display: none;
-      padding: 25px;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--dorado);
+      border-radius: 18px;
+    }
+
+    .vendedor.visible { display: block; }
+
+    .campo { margin: 13px 0; }
+
+    .campo label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .vacio {
+      padding: 28px;
       text-align: center;
-      color: var(--muted);
-      background: var(--surface);
-      border-radius: 14px;
+      color: var(--suave);
+      background: var(--panel);
+      border-radius: 15px;
+      grid-column: 1 / -1;
     }
 
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+    .aviso {
+      padding: 15px;
+      color: #f7e8c6;
+      background: rgba(232,189,97,.08);
+      border: 1px solid rgba(232,189,97,.3);
+      border-radius: 13px;
+      font-size: 14px;
     }
-
-    .feature {
-      padding: 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-
-    .feature .symbol { font-size: 27px; }
-    .feature h3 { margin: 9px 0 5px; }
-    .feature p { color: var(--muted); margin: 0; font-size: 14px; }
-
-    .steps {
-      padding-left: 22px;
-      color: #d2dce8;
-    }
-
-    .steps li { margin: 9px 0; }
 
     footer {
       padding: 25px 0;
       text-align: center;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
+      color: var(--suave);
+      border-top: 1px solid var(--borde);
       font-size: 13px;
     }
 
-    footer strong { color: var(--gold); }
+    footer strong { color: var(--dorado); }
 
-    #message {
+    #mensaje {
       position: fixed;
       left: 50%;
       bottom: 18px;
-      z-index: 5;
+      z-index: 10;
       width: min(90%, 420px);
-      padding: 14px 17px;
+      padding: 14px;
       color: white;
       background: #183451;
-      border: 1px solid var(--gold);
+      border: 1px solid var(--dorado);
       border-radius: 12px;
-      box-shadow: 0 8px 30px rgba(0,0,0,.3);
+      text-align: center;
       transform: translate(-50%, 150%);
       transition: transform .2s;
-      text-align: center;
     }
 
-    #message.visible { transform: translate(-50%, 0); }
+    #mensaje.visible { transform: translate(-50%, 0); }
 
-    @media (max-width: 700px) {
-      .roles { grid-template-columns: repeat(2, 1fr); }
-      .products { grid-template-columns: repeat(2, 1fr); }
-      .feature-grid { grid-template-columns: 1fr; }
+    @media(max-width: 700px) {
+      .productos { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 430px) {
-      .catalog-tools { grid-template-columns: 1fr; }
-      .products { grid-template-columns: 1fr; }
-      .hero { padding-top: 35px; }
-      h1 { letter-spacing: 2px; }
-    }
+    @media(max-width: 480px) {
+      .productos, .acciones, .herramientas {
+        grid-template-columns: 1fr;
+      }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+      .selector-localidad { max-width: 155px; }
+      .portada { padding-top: 38px; }
     }
   </style>
 </head>
 
 <body>
   <header>
-    <div class="container">
-      <div class="topbar">
-        <div class="brand">MERCADO UNIVERSAL</div>
+    <div class="contenedor">
+      <div class="barra">
+        <div class="marca">MERCADO UNIVERSAL</div>
+
         <label>
-          <span class="subtext">Tu localidad:</span>
-          <select class="location-select" id="location" aria-label="Seleccionar localidad">
+          <span class="subtexto">Tu localidad:</span>
+          <select id="localidad" class="selector-localidad">
             <option>Virrey del Pino</option>
             <option>González Catán</option>
             <option>Laferrere</option>
@@ -351,237 +300,274 @@
         </label>
       </div>
 
-      <div class="hero">
-        <div class="locality" id="localityTitle">VIRREY DEL PINO</div>
+      <div class="portada">
+        <div class="localidad" id="tituloLocalidad">VIRREY DEL PINO</div>
         <h1>MERCADO</h1>
-        <p>Una red de mercados conectados. Comprá, vendé, revendé y repartí desde un mismo lugar.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#roles">Conocer la plataforma</a>
-          <a class="btn secondary" href="#como-funciona">Cómo funciona</a>
+        <p>Tu mercado, tus vendedores y tus oportunidades. Todo en un mismo lugar.</p>
+
+        <div class="acciones">
+          <a class="boton" href="#catalogo">🛍️ COMPRAR</a>
+          <button class="boton secundario" id="abrirVendedor">🏪 VENDER</button>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section id="roles">
-      <div class="section-heading">
-        <h2>Una cuenta. Cuatro oportunidades.</h2>
-        <p class="subtext">Cada persona puede participar con uno o varios roles.</p>
-      </div>
+  <main class="contenedor">
 
-      <div class="roles">
-        <button class="role" data-role="Comprar">
-          <span class="symbol">🛍️</span>
-          <strong>Comprar</strong>
-          <small>Encontrá productos</small>
-        </button>
-        <button class="role" data-role="Vender">
-          <span class="symbol">🏪</span>
-          <strong>Vender</strong>
-          <small>Publicá tu negocio</small>
-        </button>
-        <button class="role" data-role="Revender">
-          <span class="symbol">🤝</span>
-          <strong>Revender</strong>
-          <small>Promové productos autorizados</small>
-        </button>
-        <button class="role" data-role="Repartir">
-          <span class="symbol">🚚</span>
-          <strong>Repartir</strong>
-          <small>Conectá entregas</small>
-        </button>
-      </div>
+    <section id="panelVendedor" class="vendedor">
+      <h2>Publicá tu producto</h2>
+      <p class="subtexto">Completá los datos para crear una publicación de prueba.</p>
+
+      <form id="formularioProducto">
+        <div class="campo">
+          <label for="nombre">Nombre del producto</label>
+          <input id="nombre" maxlength="70" required placeholder="Ej.: Remera negra">
+        </div>
+
+        <div class="campo">
+          <label for="precio">Precio en pesos argentinos</label>
+          <input id="precio" type="number" min="1" step="1" required placeholder="Ej.: 15000">
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" required>
+            <option value="">Elegí una categoría</option>
+            <option value="hogar">Hogar</option>
+            <option value="ropa">Ropa</option>
+            <option value="belleza">Belleza</option>
+            <option value="alimentos">Alimentos</option>
+            <option value="otros">Otros</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" maxlength="300" placeholder="Contá brevemente cómo es tu producto"></textarea>
+        </div>
+
+        <button class="boton" type="submit">PUBLICAR PRODUCTO</button>
+        <button class="boton secundario" type="button" id="cerrarVendedor">CANCELAR</button>
+      </form>
     </section>
 
-    <div class="notice">
-      <strong>Proyecto en desarrollo:</strong> esta versión es una demostración visual. Todavía no registra usuarios, publica productos reales, recibe pedidos ni procesa pagos.
-    </div>
+    <section id="catalogo">
+      <h2>Productos de tu mercado</h2>
+      <p class="subtexto">Buscá lo que necesitás o descubrí nuevas publicaciones.</p>
 
-    <section id="catalogo" style="margin-top:40px">
-      <div class="section-heading">
-        <h2>Explorá el mercado</h2>
-        <p class="subtext">Catálogo de ejemplo para probar la navegación.</p>
-      </div>
-
-      <div class="catalog-tools">
-        <input id="search" type="search" placeholder="¿Qué estás buscando?" aria-label="Buscar productos">
-        <select id="category" aria-label="Filtrar por categoría">
+      <div class="herramientas">
+        <input id="busqueda" type="search" placeholder="¿Qué estás buscando?">
+        <select id="filtro">
           <option value="todas">Todas las categorías</option>
           <option value="hogar">Hogar</option>
           <option value="ropa">Ropa</option>
           <option value="belleza">Belleza</option>
+          <option value="alimentos">Alimentos</option>
+          <option value="otros">Otros</option>
         </select>
       </div>
 
-      <div class="products" id="products">
-        <article class="product" data-category="belleza" data-name="kit de belleza">
-          <div class="product-art" aria-hidden="true">🧴</div>
-          <div class="product-info">
-            <span class="sample-label">PRODUCTO DE MUESTRA</span>
-            <h3>Kit de belleza</h3>
-            <p>Ejemplo de publicación de un vendedor.</p>
-            <button type="button" disabled>No disponible todavía</button>
-          </div>
-        </article>
-
-        <article class="product" data-category="ropa" data-name="remera básica">
-          <div class="product-art" aria-hidden="true">👕</div>
-          <div class="product-info">
-            <span class="sample-label">PRODUCTO DE MUESTRA</span>
-            <h3>Remera básica</h3>
-            <p>Ejemplo de producto para la red local.</p>
-            <button type="button" disabled>No disponible todavía</button>
-          </div>
-        </article>
-
-        <article class="product" data-category="hogar" data-name="canasto organizador">
-          <div class="product-art" aria-hidden="true">🧺</div>
-          <div class="product-info">
-            <span class="sample-label">PRODUCTO DE MUESTRA</span>
-            <h3>Canasto organizador</h3>
-            <p>Ejemplo de artículo para el hogar.</p>
-            <button type="button" disabled>No disponible todavía</button>
-          </div>
-        </article>
-      </div>
-      <div class="empty" id="empty">No encontramos productos con esos filtros.</div>
+      <div class="productos" id="listaProductos"></div>
     </section>
 
-    <section id="carnet">
-      <div class="section-heading">
-        <h2>Tu carnet digital MERCADO</h2>
-        <p class="subtext">Una identidad operativa para participar en toda la red.</p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="symbol">🪪</div>
-          <h3>Perfil único</h3>
-          <p>Una cuenta para comprar, vender, revender y repartir en distintas localidades.</p>
-        </article>
-        <article class="feature">
-          <div class="symbol">▦</div>
-          <h3>Identificación QR</h3>
-          <p>Un código para identificar operaciones y perfiles, mostrando solamente los datos necesarios.</p>
-        </article>
-        <article class="feature">
-          <div class="symbol">⭐</div>
-          <h3>Reputación y beneficios</h3>
-          <p>Historial de operaciones verificadas, valoraciones y posibles beneficios.</p>
-        </article>
-      </div>
-      <p class="subtext" style="margin-top:12px">El carnet será una credencial interna de la plataforma; no reemplaza documentos oficiales.</p>
-    </section>
-
-    <section id="logistica">
-      <div class="section-heading">
-        <h2>Una red que puede crecer</h2>
-        <p class="subtext">Conectamos mercados y operadores sin necesidad de comprar una flota propia.</p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="symbol">🚲</div>
-          <h3>Entregas locales</h3>
-          <p>Repartidores independientes y comercios de cada localidad.</p>
-        </article>
-        <article class="feature">
-          <div class="symbol">🚛</div>
-          <h3>Conexión regional</h3>
-          <p>Transportistas que conectan distintas localidades y ciudades.</p>
-        </article>
-        <article class="feature">
-          <div class="symbol">🌎</div>
-          <h3>Expansión internacional</h3>
-          <p>Una etapa futura con operadores habilitados y cumplimiento aduanero.</p>
-        </article>
+    <section>
+      <div class="aviso">
+        <strong>Primera versión de prueba:</strong>
+        las publicaciones se guardan únicamente en este navegador.
+        Todavía no se comparten con otros usuarios ni se procesan compras o pagos reales.
       </div>
     </section>
 
-    <section id="como-funciona">
-      <div class="section-heading">
-        <h2>Cómo construiremos la plataforma</h2>
-        <p class="subtext">Primero una base segura; después, las operaciones reales.</p>
-      </div>
-      <ol class="steps">
-        <li>Crear cuentas y perfiles con permisos según cada rol.</li>
-        <li>Incorporar vendedores, productos, precios y stock.</li>
-        <li>Habilitar revendedores con autorización y comisiones transparentes.</li>
-        <li>Conectar repartidores y calcular entregas.</li>
-        <li>Integrar pagos mediante proveedores autorizados y confirmación segura.</li>
-        <li>Probar, auditar y recién entonces habilitar operaciones reales.</li>
-      </ol>
+    <section>
+      <h2>Un mercado que crece con vos</h2>
+      <p class="subtexto">
+        Más adelante vas a poder revender productos, repartir pedidos,
+        administrar tus ventas y consultar tus ganancias desde una misma cuenta.
+      </p>
     </section>
   </main>
 
   <footer>
-    <div class="container">
+    <div class="contenedor">
       <strong>MERCADO UNIVERSAL</strong>
       <p>Una red. Muchas localidades. Oportunidades conectadas.</p>
-      <p>Versión inicial de desarrollo · Sin operaciones comerciales activas.</p>
     </div>
   </footer>
 
-  <div id="message" role="status" aria-live="polite"></div>
+  <div id="mensaje" role="status" aria-live="polite"></div>
 
   <script>
     (() => {
       "use strict";
 
-      const locationSelect = document.getElementById("location");
-      const localityTitle = document.getElementById("localityTitle");
-      const search = document.getElementById("search");
-      const category = document.getElementById("category");
-      const products = Array.from(document.querySelectorAll(".product"));
-      const empty = document.getElementById("empty");
-      const message = document.getElementById("message");
-      let messageTimeout;
+      const $ = id => document.getElementById(id);
 
-      function showMessage(text) {
-        message.textContent = text;
-        message.classList.add("visible");
-        clearTimeout(messageTimeout);
-        messageTimeout = setTimeout(() => {
-          message.classList.remove("visible");
-        }, 2800);
+      const localidad = $("localidad");
+      const tituloLocalidad = $("tituloLocalidad");
+      const panelVendedor = $("panelVendedor");
+      const formulario = $("formularioProducto");
+      const lista = $("listaProductos");
+      const busqueda = $("busqueda");
+      const filtro = $("filtro");
+      const mensaje = $("mensaje");
+
+      let publicaciones = [];
+
+      try {
+        publicaciones = JSON.parse(
+          localStorage.getItem("mu_publicaciones") || "[]"
+        );
+
+        if (!Array.isArray(publicaciones)) publicaciones = [];
+      } catch {
+        publicaciones = [];
       }
 
-      locationSelect.addEventListener("change", () => {
-        localityTitle.textContent = locationSelect.value.toLocaleUpperCase("es-AR");
-      });
+      function avisar(texto) {
+        mensaje.textContent = texto;
+        mensaje.classList.add("visible");
 
-      function filterProducts() {
-        const term = search.value.trim().toLocaleLowerCase("es-AR");
-        const selectedCategory = category.value;
-        let visible = 0;
-
-        products.forEach(product => {
-          const name = product.dataset.name || "";
-          const matchesName = name.includes(term);
-          const matchesCategory =
-            selectedCategory === "todas" ||
-            product.dataset.category === selectedCategory;
-          const show = matchesName && matchesCategory;
-
-          product.hidden = !show;
-          if (show) visible++;
-        });
-
-        empty.style.display = visible ? "none" : "block";
+        clearTimeout(avisar.temporizador);
+        avisar.temporizador = setTimeout(() => {
+          mensaje.classList.remove("visible");
+        }, 3000);
       }
 
-      search.addEventListener("input", filterProducts);
-      category.addEventListener("change", filterProducts);
-
-      document.querySelectorAll("[data-role]").forEach(button => {
-        button.addEventListener("click", () => {
-          showMessage(
-            button.dataset.role +
-            ": esta función se habilitará cuando terminemos las cuentas y el sistema."
+      function guardar() {
+        try {
+          localStorage.setItem(
+            "mu_publicaciones",
+            JSON.stringify(publicaciones)
           );
+          return true;
+        } catch {
+          avisar("No se pudo guardar. Revisá el espacio del navegador.");
+          return false;
+        }
+      }
+
+      function escapar(texto) {
+        return String(texto).replace(/[&<>"']/g, caracter => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[caracter]);
+      }
+
+      function dibujarProductos() {
+        const termino = busqueda.value.trim().toLocaleLowerCase("es-AR");
+        const categoria = filtro.value;
+
+        const resultados = publicaciones.filter(producto => {
+          const coincideTexto =
+            producto.nombre.toLocaleLowerCase("es-AR").includes(termino) ||
+            producto.descripcion.toLocaleLowerCase("es-AR").includes(termino);
+
+          const coincideCategoria =
+            categoria === "todas" || producto.categoria === categoria;
+
+          const coincideLocalidad =
+            producto.localidad === localidad.value;
+
+          return coincideTexto && coincideCategoria && coincideLocalidad;
         });
+
+        if (!resultados.length) {
+          lista.innerHTML = `
+            <div class="vacio">
+              Todavía no hay publicaciones en esta localidad.
+              <br>¡Podés ser de los primeros en vender!
+            </div>`;
+          return;
+        }
+
+        lista.innerHTML = resultados.map(producto => `
+          <article class="producto">
+            <div class="producto-imagen" aria-hidden="true">🛍️</div>
+            <div class="producto-info">
+              <h3>${escapar(producto.nombre)}</h3>
+              <p>${escapar(producto.descripcion || "Producto publicado en el mercado local.")}</p>
+              <div class="precio">
+                ${Number(producto.precio).toLocaleString("es-AR", {
+                  style: "currency",
+                  currency: "ARS",
+                  maximumFractionDigits: 0
+                })}
+              </div>
+              <button class="boton secundario" type="button"
+                data-comprar="${escapar(producto.id)}">
+                Consultar producto
+              </button>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      $("abrirVendedor").addEventListener("click", () => {
+        panelVendedor.classList.add("visible");
+        panelVendedor.scrollIntoView({ behavior: "smooth" });
       });
+
+      $("cerrarVendedor").addEventListener("click", () => {
+        panelVendedor.classList.remove("visible");
+      });
+
+      localidad.addEventListener("change", () => {
+        tituloLocalidad.textContent =
+          localidad.value.toLocaleUpperCase("es-AR");
+        dibujarProductos();
+      });
+
+      busqueda.addEventListener("input", dibujarProductos);
+      filtro.addEventListener("change", dibujarProductos);
+
+      formulario.addEventListener("submit", evento => {
+        evento.preventDefault();
+
+        const nombre = $("nombre").value.trim();
+        const precio = Number($("precio").value);
+        const categoria = $("categoria").value;
+        const descripcion = $("descripcion").value.trim();
+
+        if (!nombre || !Number.isFinite(precio) || precio <= 0 || !categoria) {
+          avisar("Revisá los datos del producto.");
+          return;
+        }
+
+        const producto = {
+          id: Date.now().toString(),
+          nombre,
+          precio,
+          categoria,
+          descripcion,
+          localidad: localidad.value
+        };
+
+        publicaciones.unshift(producto);
+
+        if (!guardar()) {
+          publicaciones.shift();
+          return;
+        }
+
+        formulario.reset();
+        panelVendedor.classList.remove("visible");
+        dibujarProductos();
+        avisar("¡Producto publicado en este navegador!");
+        $("catalogo").scrollIntoView({ behavior: "smooth" });
+      });
+
+      lista.addEventListener("click", evento => {
+        const boton = evento.target.closest("[data-comprar]");
+        if (!boton) return;
+
+        avisar("La consulta y compra real se habilitarán en la próxima etapa.");
+      });
+
+      dibujarProductos();
     })();
   </script>
 </body>
