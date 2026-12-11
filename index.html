@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
@@ -8,44 +9,114 @@
 <title>MERCADO UNIVERSAL</title>
 <style>
 :root{--bg:#071629;--panel:#102744;--panel2:#163451;--gold:#e8bd61;--white:#fff;--muted:#b9c6d6;--line:#29445f;--green:#239b70;--red:#c84e59}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,Helvetica,sans-serif;line-height:1.5}
-button,input,select,textarea{font:inherit}button{cursor:pointer}header{background:linear-gradient(140deg,#071629,#153b5b);border-bottom:1px solid var(--line);padding:16px 0 28px}
-.wrap{width:min(1120px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{font-size:20px;font-weight:900;letter-spacing:1.5px;color:var(--gold)}.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:.5px;font-weight:400}
-.location{max-width:220px;width:auto}.hero{text-align:center;padding:34px 0 10px}.hero .local{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:bold}
-.hero h1{font-size:clamp(36px,9vw,66px);line-height:1.08;color:var(--gold);margin:8px 0}.hero p{max-width:660px;margin:12px auto 20px;color:#d3deea;font-size:17px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,Helvetica,sans-serif;line-height:1.5}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(140deg,#071629,#153b5b);border-bottom:1px solid var(--line);padding:16px 0 28px}
+.wrap{width:min(1120px,92%);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:900;letter-spacing:1.5px;color:var(--gold)}
+.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:.5px;font-weight:400}
+.location{max-width:220px;width:auto}
+.hero{text-align:center;padding:34px 0 10px}
+.hero .local{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:bold}
+.hero h1{font-size:clamp(36px,9vw,66px);line-height:1.08;color:var(--gold);margin:8px 0}
+.hero p{max-width:660px;margin:12px auto 20px;color:#d3deea;font-size:17px}
 .actions,.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:650px;margin:18px auto}
 .btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:11px 16px;border:0;border-radius:11px;background:var(--gold);color:#17263a;font-weight:800;text-decoration:none}
-.btn.alt{background:var(--panel2);border:1px solid var(--gold);color:white}.btn.green{background:var(--green);color:white}.btn.red{background:var(--red);color:white}.btn.small{min-height:36px;padding:8px 11px;font-size:13px}
-.modules{max-width:900px;grid-template-columns:repeat(3,minmax(0,1fr))}.module{display:block;text-align:left;padding:14px;min-height:94px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:white;text-decoration:none}
-.module b{display:block;color:var(--gold);font-size:15px;margin-bottom:4px}.module span{display:block;color:var(--muted);font-size:12px}
-main{padding:30px 0 55px}section{scroll-margin-top:14px;margin:0 0 34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-h2{margin:0;color:var(--gold);font-size:26px}.muted{color:var(--muted)}.field{margin:12px 0}.field label{display:block;font-weight:bold;margin-bottom:6px}
-.field small{display:block;color:var(--muted);font-size:12px;margin-top:5px}input,select,textarea{width:100%;padding:12px;color:white;background:#0c2037;border:1px solid var(--line);border-radius:10px}
-select option{background:#102744}textarea{min-height:90px;resize:vertical}.searchrow{display:grid;grid-template-columns:1fr 190px;gap:10px;margin:14px 0}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}
-.photo{height:185px;display:grid;place-items:center;background:linear-gradient(135deg,#183c5b,#244d68);font-size:46px}.photo img{width:100%;height:100%;object-fit:contain}
-.cardbody{padding:14px}.cardbody h3{margin:4px 0;overflow-wrap:anywhere}.cardbody p{color:var(--muted);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.price{font-size:22px;color:var(--gold);font-weight:900;margin:9px 0}.cardactions{display:flex;gap:7px;flex-wrap:wrap}.cardactions .btn{flex:1}
+.btn.alt{background:var(--panel2);border:1px solid var(--gold);color:white}
+.btn.green{background:var(--green);color:white}
+.btn.red{background:var(--red);color:white}
+.btn.small{min-height:36px;padding:8px 11px;font-size:13px}
+.modules{max-width:900px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.module{display:block;text-align:left;padding:14px;min-height:94px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:white;text-decoration:none}
+.module b{display:block;color:var(--gold);font-size:15px;margin-bottom:4px}
+.module span{display:block;color:var(--muted);font-size:12px}
+main{padding:30px 0 55px}
+section{scroll-margin-top:14px;margin:0 0 34px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h2{margin:0;color:var(--gold);font-size:26px}
+.muted{color:var(--muted)}
+.field{margin:12px 0}
+.field label{display:block;font-weight:bold;margin-bottom:6px}
+.field small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+input,select,textarea{width:100%;padding:12px;color:white;background:#0c2037;border:1px solid var(--line);border-radius:10px}
+select option{background:#102744}
+textarea{min-height:90px;resize:vertical}
+.searchrow{display:grid;grid-template-columns:1fr 190px;gap:10px;margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}
+.photo{height:185px;display:grid;place-items:center;background:linear-gradient(135deg,#183c5b,#244d68);font-size:46px}
+.photo img{width:100%;height:100%;object-fit:contain}
+.cardbody{padding:14px}
+.cardbody h3{margin:4px 0;overflow-wrap:anywhere}
+.cardbody p{color:var(--muted);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.price{font-size:22px;color:var(--gold);font-weight:900;margin:9px 0}
+.cardactions{display:flex;gap:7px;flex-wrap:wrap}
+.cardactions .btn{flex:1}
 .empty{padding:26px;text-align:center;color:var(--muted);background:var(--panel);border-radius:14px;grid-column:1/-1}
-.panel{display:none;padding:20px;background:var(--panel);border:1px solid var(--gold);border-radius:16px;margin:14px 0}.panel.show{display:block}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.wide{grid-column:1/-1}.preview{display:none;max-width:220px;max-height:180px;object-fit:contain;margin-top:8px;border-radius:10px;background:#0c2037}
+.panel{display:none;padding:20px;background:var(--panel);border:1px solid var(--gold);border-radius:16px;margin:14px 0}
+.panel.show{display:block}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.wide{grid-column:1/-1}
+.preview{display:none;max-width:220px;max-height:180px;object-fit:contain;margin-top:8px;border-radius:10px;background:#0c2037}
 .notice{padding:12px;border:1px solid var(--line);background:#0c2037;color:var(--muted);border-radius:12px;font-size:13px;margin:12px 0}
-.itemlist{display:grid;gap:10px}.record{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.record h3{margin:0 0 5px;color:var(--gold)}.record p{margin:5px 0;color:var(--muted);white-space:pre-wrap}
-.record .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted);font-size:12px}
+.itemlist{display:grid;gap:10px}
+.record{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.record h3{margin:0 0 5px;color:var(--gold)}
+.record p{margin:5px 0;color:var(--muted);white-space:pre-wrap}
+.record .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted);font-size:12px}
 #toast{position:fixed;z-index:80;bottom:16px;left:50%;transform:translate(-50%,150%);transition:.2s;background:#183b58;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;width:min(92%,440px);text-align:center}
-#toast.on{transform:translate(-50%,0)}.modalback{display:none;position:fixed;z-index:60;inset:0;background:#000c;padding:16px;overflow:auto}.modalback.show{display:flex;justify-content:center;align-items:flex-start}
-.modal{width:min(560px,100%);background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:18px;margin:auto}.modal img{width:100%;max-height:300px;object-fit:contain;background:#0c2037;border-radius:10px}.close{float:right}
-@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.searchrow{grid-template-columns:1fr}.photo{height:145px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
-@media(max-width:390px){.cards,.modules{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.cardactions{flex-direction:column}}
+#toast.on{transform:translate(-50%,0)}
+.modalback{display:none;position:fixed;z-index:60;inset:0;background:#000c;padding:16px;overflow:auto}
+.modalback.show{display:flex;justify-content:center;align-items:flex-start}
+.modal{width:min(560px,100%);background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:18px;margin:auto}
+.modal img{width:100%;max-height:300px;object-fit:contain;background:#0c2037;border-radius:10px}
+.close{float:right}
+@media(max-width:700px){
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modules{grid-template-columns:repeat(2,minmax(0,1fr))}
+.searchrow{grid-template-columns:1fr}
+.photo{height:145px}
+.formgrid{grid-template-columns:1fr}
+.wide{grid-column:auto}
+}
+@media(max-width:390px){
+.cards,.modules{grid-template-columns:1fr}
+.actions{grid-template-columns:1fr}
+.cardactions{flex-direction:column}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div class="top"><div class="brand">MERCADO UNIVERSAL<small>Un mercado abierto para todos</small></div>
-<select id="localidad" class="location" aria-label="Elegir localidad"><option>Virrey del Pino</option><option>González Catán</option><option>Gregorio de Laferrere</option><option>Isidro Casanova</option><option>Ciudad Evita</option><option>Otra localidad</option></select></div>
-<div class="hero"><div class="local" id="tituloLocalidad">VIRREY DEL PINO</div><h1>MERCADO<br>UNIVERSAL</h1><p>Comprá, vendé, ofrecé tus servicios y encontrá oportunidades cerca tuyo.</p>
-<div class="actions"><a class="btn" href="#comprar">🛍️ COMPRAR</a><button class="btn green" id="goSell" type="button">＋ VENDER</button></div></div>
+
+<header>
+<div class="wrap">
+<div class="top">
+<div class="brand">MERCADO UNIVERSAL<small>Un mercado abierto para todos</small></div>
+<select id="localidad" class="location" aria-label="Elegir localidad">
+<option>Virrey del Pino</option>
+<option>González Catán</option>
+<option>Gregorio de Laferrere</option>
+<option>Isidro Casanova</option>
+<option>Ciudad Evita</option>
+<option>Otra localidad</option>
+</select>
+</div>
+
+<div class="hero">
+<div class="local" id="tituloLocalidad">VIRREY DEL PINO</div>
+<h1>MERCADO<br>UNIVERSAL</h1>
+<p>Comprá, vendé, ofrecé tus servicios y encontrá oportunidades cerca tuyo.</p>
+<div class="actions">
+<a class="btn" href="#comprar">🛍️ COMPRAR</a>
+<button class="btn green" id="goSell" type="button">＋ VENDER</button>
+</div>
+</div>
+
 <nav class="modules" aria-label="Secciones principales">
 <a class="module" href="#comprar"><b>🛒 COMPRAR</b><span>Explorá productos publicados.</span></a>
 <a class="module" href="#vender" id="moduleSell"><b>🏷️ VENDER</b><span>Publicá productos con fotos.</span></a>
@@ -53,54 +124,751 @@ select option{background:#102744}textarea{min-height:90px;resize:vertical}.searc
 <a class="module" href="#envios"><b>🚚 ENVÍOS</b><span>Solicitá o ofrecé entregas.</span></a>
 <a class="module" href="#trabajos"><b>🧰 TRABAJOS</b><span>Publicá y encontrá oportunidades.</span></a>
 <a class="module" href="#comunidad"><b>🌎 COMUNIDAD</b><span>Compartí avisos con tu localidad.</span></a>
-</nav></div></header>
+</nav>
+</div>
+</header>
+
 <main class="wrap">
-<section id="comprar"><div class="section-head"><div><h2>Comprar</h2><div class="muted">Productos disponibles en el mercado local.</div></div><span id="count" class="muted">0 publicaciones</span></div>
-<div class="searchrow"><input id="search" type="search" placeholder="¿Qué estás buscando?"><select id="filter"><option value="">Todas las categorías</option><option>Alimentos</option><option>Ropa</option><option>Electrónica</option><option>Hogar</option><option>Servicios</option><option>Vehículos</option><option>Otros</option></select></div><div id="products" class="cards"></div></section>
-<section id="vender"><div class="section-head"><div><h2>Vender</h2><div class="muted">Publicá tu producto con fotografía y precio.</div></div><button class="btn green" id="openSell" type="button">＋ Nueva publicación</button></div>
-<div class="panel" id="sellPanel"><h3 id="formTitle">Nueva publicación</h3><form id="productForm"><div class="formgrid">
-<div class="field"><label for="pName">Nombre del producto *</label><input id="pName" maxlength="80" required placeholder="Ej.: Torta casera"></div>
-<div class="field"><label for="pCategory">Categoría *</label><select id="pCategory" required><option value="">Elegí una</option><option>Alimentos</option><option>Ropa</option><option>Electrónica</option><option>Hogar</option><option>Servicios</option><option>Vehículos</option><option>Otros</option></select></div>
-<div class="field"><label for="pPrice">Precio en pesos argentinos *</label><input id="pPrice" inputmode="numeric" required placeholder="Ej.: 15000"></div>
-<div class="field"><label for="pPhoto">Fotografía</label><input id="pPhoto" type="file" accept="image/jpeg,image/png,image/webp"><img id="preview" class="preview" alt="Vista previa"><small>JPG, PNG o WEBP. Se reduce el tamaño para facilitar el guardado.</small></div>
-<div class="field wide"><label for="pDescription">Descripción *</label><textarea id="pDescription" maxlength="1200" required placeholder="Describí el producto, estado, medidas y condiciones."></textarea></div></div>
-<div class="row"><button class="btn" id="saveProduct" type="submit">PUBLICAR PRODUCTO</button><button class="btn alt" type="button" id="cancelProduct">CANCELAR</button></div></form></div>
-<div class="notice">En esta versión las publicaciones se guardan en este navegador. Para que aparezcan en otros teléfonos hace falta conectar una base de datos y cuentas. Los pagos reales todavía no están habilitados.</div></section>
-<section id="revender"><h2>Revender</h2><p class="muted">Anotá tu interés para ofrecer productos y coordinar con vendedores.</p><div class="panel show"><form id="resellerForm" class="formgrid">
-<div class="field"><label for="rName">Nombre *</label><input id="rName" required maxlength="70"></div><div class="field"><label for="rContact">Contacto (teléfono o email) *</label><input id="rContact" required maxlength="100"></div>
-<div class="field wide"><label for="rInterest">¿Qué te interesa revender?</label><textarea id="rInterest" maxlength="600"></textarea></div><div class="field wide"><button class="btn" type="submit">REGISTRAR INTERÉS</button></div></form></div><div id="resellerList" class="itemlist"></div></section>
-<section id="envios"><h2>Envíos</h2><p class="muted">Publicá una solicitud de envío o una oferta de entrega en tu zona.</p><div class="panel show"><form id="shippingForm" class="formgrid">
-<div class="field"><label for="sType">Tipo *</label><select id="sType"><option>Necesito un envío</option><option>Ofrezco hacer envíos</option></select></div><div class="field"><label for="sName">Nombre *</label><input id="sName" required maxlength="70"></div>
-<div class="field"><label for="sFrom">Desde *</label><input id="sFrom" required maxlength="100" placeholder="Barrio o localidad"></div><div class="field"><label for="sTo">Hasta *</label><input id="sTo" required maxlength="100"></div>
-<div class="field wide"><label for="sDetails">Detalles y contacto *</label><textarea id="sDetails" required maxlength="600"></textarea></div><div class="field wide"><button class="btn" type="submit">PUBLICAR ENVÍO</button></div></form></div><div id="shippingList" class="itemlist"></div></section>
-<section id="trabajos"><h2>Trabajos</h2><p class="muted">Compartí búsquedas laborales u ofrecé tus servicios.</p><div class="panel show"><form id="jobForm" class="formgrid">
-<div class="field"><label for="jType">Tipo *</label><select id="jType"><option>Busco trabajo</option><option>Ofrezco trabajo</option><option>Ofrezco un servicio</option></select></div><div class="field"><label for="jName">Nombre *</label><input id="jName" required maxlength="70"></div>
-<div class="field"><label for="jRole">Actividad / puesto *</label><input id="jRole" required maxlength="100"></div><div class="field"><label for="jContact">Contacto *</label><input id="jContact" required maxlength="100"></div>
-<div class="field wide"><label for="jDetails">Descripción *</label><textarea id="jDetails" required maxlength="800"></textarea></div><div class="field wide"><button class="btn" type="submit">PUBLICAR OPORTUNIDAD</button></div></form></div><div id="jobList" class="itemlist"></div></section>
-<section id="comunidad"><h2>Comunidad</h2><p class="muted">Avisos, novedades y propuestas para tu localidad.</p><div class="panel show"><form id="communityForm">
-<div class="field"><label for="cName">Tu nombre *</label><input id="cName" required maxlength="70"></div><div class="field"><label for="cText">Mensaje *</label><textarea id="cText" required maxlength="1000"></textarea></div><button class="btn" type="submit">COMPARTIR AVISO</button></form></div><div id="communityList" class="itemlist"></div></section>
+
+<section id="comprar">
+<div class="section-head">
+<div>
+<h2>Comprar</h2>
+<div class="muted">Productos disponibles en el mercado local.</div>
+</div>
+<span id="count" class="muted">0 publicaciones</span>
+</div>
+<div class="searchrow">
+<input id="search" type="search" placeholder="¿Qué estás buscando?">
+<select id="filter">
+<option value="">Todas las categorías</option>
+<option>Alimentos</option>
+<option>Ropa</option>
+<option>Electrónica</option>
+<option>Hogar</option>
+<option>Servicios</option>
+<option>Vehículos</option>
+<option>Otros</option>
+</select>
+</div>
+<div id="products" class="cards"></div>
+</section>
+
+<section id="vender">
+<div class="section-head">
+<div>
+<h2>Vender</h2>
+<div class="muted">Publicá tu producto con fotografía y precio.</div>
+</div>
+<button class="btn green" id="openSell" type="button">＋ Nueva publicación</button>
+</div>
+
+<div class="panel" id="sellPanel">
+<h3 id="formTitle">Nueva publicación</h3>
+<form id="productForm">
+<div class="formgrid">
+<div class="field">
+<label for="pName">Nombre del producto *</label>
+<input id="pName" maxlength="80" required placeholder="Ej.: Torta casera">
+</div>
+<div class="field">
+<label for="pCategory">Categoría *</label>
+<select id="pCategory" required>
+<option value="">Elegí una</option>
+<option>Alimentos</option>
+<option>Ropa</option>
+<option>Electrónica</option>
+<option>Hogar</option>
+<option>Servicios</option>
+<option>Vehículos</option>
+<option>Otros</option>
+</select>
+</div>
+<div class="field">
+<label for="pPrice">Precio en pesos argentinos *</label>
+<input id="pPrice" inputmode="numeric" required placeholder="Ej.: 15000">
+</div>
+<div class="field">
+<label for="pPhoto">Fotografía</label>
+<input id="pPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+<img id="preview" class="preview" alt="Vista previa">
+<small>JPG, PNG o WEBP. Se reduce el tamaño para facilitar el guardado.</small>
+</div>
+<div class="field wide">
+<label for="pDescription">Descripción *</label>
+<textarea id="pDescription" maxlength="1200" required placeholder="Describí el producto, estado, medidas y condiciones."></textarea>
+</div>
+</div>
+<div class="row">
+<button class="btn" id="saveProduct" type="submit">PUBLICAR PRODUCTO</button>
+<button class="btn alt" type="button" id="cancelProduct">CANCELAR</button>
+</div>
+</form>
+</div>
+<div class="notice">En esta versión las publicaciones se guardan en este navegador. Para que aparezcan en otros teléfonos hace falta conectar una base de datos y cuentas. Los pagos reales todavía no están habilitados.</div>
+</section>
+
+<section id="revender">
+<h2>Revender</h2>
+<p class="muted">Anotá tu interés para ofrecer productos y coordinar con vendedores.</p>
+<div class="panel show">
+<form id="resellerForm" class="formgrid">
+<div class="field">
+<label for="rName">Nombre *</label>
+<input id="rName" required maxlength="70">
+</div>
+<div class="field">
+<label for="rContact">Contacto (teléfono o email) *</label>
+<input id="rContact" required maxlength="100">
+</div>
+<div class="field wide">
+<label for="rInterest">¿Qué te interesa revender?</label>
+<textarea id="rInterest" maxlength="600"></textarea>
+</div>
+<div class="field wide">
+<button class="btn" type="submit">REGISTRAR INTERÉS</button>
+</div>
+</form>
+</div>
+<div id="resellerList" class="itemlist"></div>
+</section>
+
+<section id="envios">
+<h2>Envíos</h2>
+<p class="muted">Publicá una solicitud de envío o una oferta de entrega en tu zona.</p>
+<div class="panel show">
+<form id="shippingForm" class="formgrid">
+<div class="field">
+<label for="sType">Tipo *</label>
+<select id="sType"><option>Necesito un envío</option><option>Ofrezco hacer envíos</option></select>
+</div>
+<div class="field">
+<label for="sName">Nombre *</label>
+<input id="sName" required maxlength="70">
+</div>
+<div class="field">
+<label for="sFrom">Desde *</label>
+<input id="sFrom" required maxlength="100" placeholder="Barrio o localidad">
+</div>
+<div class="field">
+<label for="sTo">Hasta *</label>
+<input id="sTo" required maxlength="100">
+</div>
+<div class="field wide">
+<label for="sDetails">Detalles y contacto *</label>
+<textarea id="sDetails" required maxlength="600"></textarea>
+</div>
+<div class="field wide">
+<button class="btn" type="submit">PUBLICAR ENVÍO</button>
+</div>
+</form>
+</div>
+<div id="shippingList" class="itemlist"></div>
+</section>
+
+<section id="trabajos">
+<h2>Trabajos</h2>
+<p class="muted">Compartí búsquedas laborales u ofrecé tus servicios.</p>
+<div class="panel show">
+<form id="jobForm" class="formgrid">
+<div class="field">
+<label for="jType">Tipo *</label>
+<select id="jType"><option>Busco trabajo</option><option>Ofrezco trabajo</option><option>Ofrezco un servicio</option></select>
+</div>
+<div class="field">
+<label for="jName">Nombre *</label>
+<input id="jName" required maxlength="70">
+</div>
+<div class="field">
+<label for="jRole">Actividad / puesto *</label>
+<input id="jRole" required maxlength="100">
+</div>
+<div class="field">
+<label for="jContact">Contacto *</label>
+<input id="jContact" required maxlength="100">
+</div>
+<div class="field wide">
+<label for="jDetails">Descripción *</label>
+<textarea id="jDetails" required maxlength="800"></textarea>
+</div>
+<div class="field wide">
+<button class="btn" type="submit">PUBLICAR OPORTUNIDAD</button>
+</div>
+</form>
+</div>
+<div id="jobList" class="itemlist"></div>
+</section>
+
+<section id="comunidad">
+<h2>Comunidad</h2>
+<p class="muted">Avisos, novedades y propuestas para tu localidad.</p>
+<div class="panel show">
+<form id="communityForm">
+<div class="field">
+<label for="cName">Tu nombre *</label>
+<input id="cName" required maxlength="70">
+</div>
+<div class="field">
+<label for="cText">Mensaje *</label>
+<textarea id="cText" required maxlength="1000"></textarea>
+</div>
+<button class="btn" type="submit">COMPARTIR AVISO</button>
+</form>
+</div>
+<div id="communityList" class="itemlist"></div>
+</section>
+
 </main>
-<footer><div class="wrap"><strong>MERCADO UNIVERSAL</strong><br>Una plataforma para conectar personas, comercios y oportunidades.<br>Versión inicial: datos locales en este dispositivo. Las cuentas, pagos y sincronización online requieren conectar servicios seguros.</div></footer>
-<div id="toast" role="status" aria-live="polite"></div><div class="modalback" id="modal"><div class="modal"><button class="btn alt small close" id="closeModal" type="button">CERRAR</button><div id="modalContent"></div></div></div>
+
+<footer>
+<div class="wrap">
+<strong>MERCADO UNIVERSAL</strong><br>
+Una plataforma para conectar personas, comercios y oportunidades.<br>
+Versión inicial: datos locales en este dispositivo. Las cuentas, pagos y sincronización online requieren conectar servicios seguros.
+</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="modalback" id="modal">
+<div class="modal">
+<button class="btn alt small close" id="closeModal" type="button">CERRAR</button>
+<div id="modalContent"></div>
+</div>
+</div>
+
 <script>
-(()=>{'use strict';
+(()=>{
+'use strict';
+
 const $=id=>document.getElementById(id);
-const keys={products:'mu_publicaciones',resellers:'mu_revendedores',shipping:'mu_envios',jobs:'mu_trabajos',community:'mu_comunidad'};
-const read=key=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(_){return[]}};
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('on'),3000)}
-function save(key,data){try{localStorage.setItem(key,JSON.stringify(data));return true}catch(_){toast('No hay espacio en el navegador. Reducí la foto o eliminá publicaciones antiguas.');return false}}
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=v=>new Intl.NumberFormat('es-AR',{maximumFractionDigits:0}).format(Number(v)||0);
-const photoOK=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,/i.test(v);
-let products=read(keys.products),resellers=read(keys.resellers),shipping=read(keys.shipping),jobs=read(keys.jobs),community=read(keys.community);
-let editId=null,newImage='',oldImage='';
-function compress(file){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith('image/'))return reject(Error('Elegí una imagen válida.'));if(file.size>12*1024*1024)return reject(Error('La foto supera los 12 MB.'));const rd=new FileReader();rd.onerror=()=>reject(Error('No se pudo leer la foto.'));rd.onload=()=>{const im=new Image();im.onerror=()=>reject(Error('No se pudo abrir la foto.'));im.onload=()=>{const scale=Math.min(1,1100/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*scale)),h=Math.max(1,Math.round(im.height*scale)),cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');if(!cx)return reject(Error('No se pudo procesar la foto.'));cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);resolve(cv.toDataURL('image/jpeg',.72))};im.src=rd.result};rd.readAsDataURL(file)})}
-function drawProducts(){const term=$('search').value.trim().toLocaleLowerCase('es-AR'),cat=$('filter').value,loc=$('localidad').value;const list=products.filter(p=>(!p.localidad||p.localidad===loc)&&(!cat||p.categoria===cat)&&(`${p.nombre||''} ${p.descripcion||''}`).toLocaleLowerCase('es-AR').includes(term));$('count').textContent=`${list.length} ${list.length===1?'publicación':'publicaciones'}`;$('products').innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo">${photoOK(p.imagen)?`<img src="${p.imagen}" alt="${esc(p.nombre)}" loading="lazy">`:'📦'}</div><div class="cardbody"><small class="muted">${esc(p.categoria||'Otros')} · ${esc(p.localidad||loc)}</small><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion||'')}</p><div class="price">$ ${money(p.precio)}</div><div class="cardactions"><button class="btn alt small" data-detail="${esc(p.id)}" type="button">VER PRODUCTO</button><button class="btn alt small" data-edit="${esc(p.id)}" type="button">EDITAR</button><button class="btn red small" data-delete="${esc(p.id)}" type="button">ELIMINAR</button></div></div></article>`).join(''):'<div class="empty">Todavía no hay publicaciones para esta búsqueda. ¡Podés ser el primero en vender!</div>'}
-function openSell(){$('sellPanel').classList.add('show');$('sellPanel').scrollIntoView({behavior:'smooth',block:'start'});$('pName').focus()}
-function resetProduct(){$('productForm').reset();editId=null;newImage='';oldImage='';$('preview').style.display='none';$('preview').removeAttribute('src');$('formTitle').textContent='Nueva publicación';$('saveProduct').textContent='PUBLICAR PRODUCTO'}
-function editProduct(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;editId=id;oldImage=photoOK(p.imagen)?p.imagen:'';newImage='';$('pName').value=p.nombre||'';$('pCategory').value=p.categoria||'';$('pPrice').value=p.precio||'';$('pDescription').value=p.descripcion||'';$('pPhoto').value='';if(oldImage){$('preview').src=oldImage;$('preview').style.display='block'}else $('preview').style.display='none';$('formTitle').textContent='Editar publicación';$('saveProduct').textContent='GUARDAR CAMBIOS';openSell()}
-$('goSell').addEventListener('click',()=>{resetProduct();openSell()});$('openSell').addEventListener('click',()=>{resetProduct();openSell()});$('moduleSell').addEventListener('click',e=>{e.preventDefault();resetProduct();openSell()});
-$('cancelProduct').addEventListener('click',()=>{resetProduct();$('sellPanel').classList.remove('show')});
-$('pPhoto').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{newImage=await compress(f);$('preview').src=newImage;$('preview').style.display='block'}catch(err){newImage='';e.target.value='';toast(err.message)}});
-$('productForm').addEventListener('submit',e=>{e.preventDefault();const name=$('pName').value.trim(),cat=$('pCategory').value,price=Number($('pPrice').value.replace(/[^0-9]/g,'')),desc=$('pDescription').value.trim();if(!name||!cat||!desc||!Number.isSafeInteger(price)||price<=0)return toast('Revisá nombre, categoría, descripción y precio.');const wasEdit=!!editId;const p={id:editId||`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,nombre:name,categoria:cat,precio,descripcion:desc,imagen:newImage||oldImage,localidad:$('localidad').value,actualizado:new Date().toISOString()};const before=products;if(wasEdit)products=products.map(x=>String(x.id)===String(editId)?p:x);else products=[p,...products];if(!save(keys.products,products)){products=before;return}resetProduct();$('sellPanel').classList.remove('show');drawProducts();toast(wasEdit?'Publicación actualizada.':'¡Producto publicado!')});
-$('products').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.detail||b.dataset.edit||b.dataset.delete,p=products.find(x=>String(x.id)===String(id));if(!p)return;if(b.dataset.detail){$('modalContent').innerHTML=`<h2>${esc(p.nombre)}</h2>${photoOK(p.imagen)?`<img src="${p.imagen}" alt="${esc(p.nombre)}">`:''}<div class="price">$ ${money(p.precio)}</div><p>${esc(p.descripcion)}</p><p class="muted">${esc(p.categoria)} · ${esc(p.localidad||'')}</p><div class="notice">La compra y el pago se habilitarán cuando conectemos el sistema de operaciones y cobros.</div>`;$('modal').classList.add('show')}else if(b.dataset.edit)editProduct(p.id);else if(b.dataset.delete&&confirm(`¿Eliminar "${p.nombre}"?`)){const old=products;products=products.
+
+const keys={
+ products:'mu_publicaciones',
+ resellers:'mu_revendedores',
+ shipping:'mu_envios',
+ jobs:'mu_trabajos',
+ community:'mu_comunidad'
+};
+
+const read=key=>{
+ try{
+  const v=JSON.parse(localStorage.getItem(key)||'[]');
+  return Array.isArray(v)?v:[];
+ }catch(_){
+  return[];
+ }
+};
+
+function toast(msg){
+ const t=$('toast');
+ t.textContent=msg;
+ t.classList.add('on');
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>t.classList.remove('on'),3000);
+}
+
+function save(key,data){
+ try{
+  localStorage.setItem(key,JSON.stringify(data));
+  return true;
+ }catch(_){
+  toast('No hay espacio en el navegador. Reducí la foto o eliminá publicaciones antiguas.');
+  return false;
+ }
+}
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;',
+ '<':'&lt;',
+ '>':'&gt;',
+ '"':'&quot;',
+ "'":'&#39;'
+}[c]));
+
+const money=v=>new Intl.NumberFormat('es-AR',{
+ maximumFractionDigits:0
+}).format(Number(v)||0);
+
+const photoOK=v=>
+ typeof v==='string'&&
+ /^data:image\/(jpeg|png|webp);base64,/i.test(v);
+
+let products=read(keys.products);
+let resellers=read(keys.resellers);
+let shipping=read(keys.shipping);
+let jobs=read(keys.jobs);
+let community=read(keys.community);
+
+let editId=null;
+let newImage='';
+let oldImage='';
+
+function compress(file){
+ return new Promise((resolve,reject)=>{
+  if(!file||!file.type.startsWith('image/'))
+   return reject(Error('Elegí una imagen válida.'));
+
+  if(file.size>12*1024*1024)
+   return reject(Error('La foto supera los 12 MB.'));
+
+  const rd=new FileReader();
+
+  rd.onerror=()=>reject(Error('No se pudo leer la foto.'));
+
+  rd.onload=()=>{
+   const im=new Image();
+
+   im.onerror=()=>reject(Error('No se pudo abrir la foto.'));
+
+   im.onload=()=>{
+    const scale=Math.min(
+     1,
+     1100/Math.max(im.width,im.height)
+    );
+
+    const w=Math.max(1,Math.round(im.width*scale));
+    const h=Math.max(1,Math.round(im.height*scale));
+
+    const cv=document.createElement('canvas');
+    cv.width=w;
+    cv.height=h;
+
+    const cx=cv.getContext('2d');
+
+    if(!cx)
+     return reject(Error('No se pudo procesar la foto.'));
+
+    cx.fillStyle='#fff';
+    cx.fillRect(0,0,w,h);
+    cx.drawImage(im,0,0,w,h);
+
+    resolve(cv.toDataURL('image/jpeg',.72));
+   };
+
+   im.src=rd.result;
+  };
+
+  rd.readAsDataURL(file);
+ });
+}
+
+function drawProducts(){
+ const term=$('search').value.trim().toLocaleLowerCase('es-AR');
+ const cat=$('filter').value;
+ const loc=$('localidad').value;
+
+ const list=products.filter(p=>
+  (!p.localidad||p.localidad===loc)&&
+  (!cat||p.categoria===cat)&&
+  (`${p.nombre||''} ${p.descripcion||''}`)
+   .toLocaleLowerCase('es-AR').includes(term)
+ );
+
+ $('count').textContent=
+  `${list.length} ${list.length===1?'publicación':'publicaciones'}`;
+
+ $('products').innerHTML=list.length
+ ?list.map(p=>`
+  <article class="card">
+   <div class="photo">
+    ${photoOK(p.imagen)
+      ?`<img src="${p.imagen}" alt="${esc(p.nombre)}" loading="lazy">`
+      :'📦'}
+   </div>
+   <div class="cardbody">
+    <small class="muted">${esc(p.categoria||'Otros')} · ${esc(p.localidad||loc)}</small>
+    <h3>${esc(p.nombre)}</h3>
+    <p>${esc(p.descripcion||'')}</p>
+    <div class="price">$ ${money(p.precio)}</div>
+    <div class="cardactions">
+     <button class="btn alt small" data-detail="${esc(p.id)}" type="button">VER PRODUCTO</button>
+     <button class="btn alt small" data-edit="${esc(p.id)}" type="button">EDITAR</button>
+     <button class="btn red small" data-delete="${esc(p.id)}" type="button">ELIMINAR</button>
+    </div>
+   </div>
+  </article>
+ `).join('')
+ :'<div class="empty">Todavía no hay publicaciones para esta búsqueda. ¡Podés ser el primero en vender!</div>';
+}
+
+function openSell(){
+ $('sellPanel').classList.add('show');
+ $('sellPanel').scrollIntoView({behavior:'smooth',block:'start'});
+ $('pName').focus();
+}
+
+function resetProduct(){
+ $('productForm').reset();
+ editId=null;
+ newImage='';
+ oldImage='';
+ $('preview').style.display='none';
+ $('preview').removeAttribute('src');
+ $('formTitle').textContent='Nueva publicación';
+ $('saveProduct').textContent='PUBLICAR PRODUCTO';
+}
+
+function editProduct(id){
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p)return;
+
+ editId=id;
+ oldImage=photoOK(p.imagen)?p.imagen:'';
+ newImage='';
+
+ $('pName').value=p.nombre||'';
+ $('pCategory').value=p.categoria||'';
+ $('pPrice').value=p.precio||'';
+ $('pDescription').value=p.descripcion||'';
+ $('pPhoto').value='';
+
+ if(oldImage){
+  $('preview').src=oldImage;
+  $('preview').style.display='block';
+ }else{
+  $('preview').style.display='none';
+ }
+
+ $('formTitle').textContent='Editar publicación';
+ $('saveProduct').textContent='GUARDAR CAMBIOS';
+
+ openSell();
+}
+
+/* BOTONES PARA ABRIR VENDER */
+
+$('goSell').addEventListener('click',()=>{
+ resetProduct();
+ openSell();
+});
+
+$('openSell').addEventListener('click',()=>{
+ resetProduct();
+ openSell();
+});
+
+$('moduleSell').addEventListener('click',e=>{
+ e.preventDefault();
+ resetProduct();
+ openSell();
+});
+
+/* CANCELAR PUBLICACIÓN */
+
+$('cancelProduct').addEventListener('click',()=>{
+ resetProduct();
+ $('sellPanel').classList.remove('show');
+});
+
+/* CARGA Y PREVISUALIZACIÓN DE FOTOGRAFÍAS */
+
+$('pPhoto').addEventListener('change',async e=>{
+ const f=e.target.files&&e.target.files[0];
+ if(!f)return;
+
+ try{
+  newImage=await compress(f);
+  $('preview').src=newImage;
+  $('preview').style.display='block';
+  toast('Fotografía cargada correctamente.');
+ }catch(err){
+  newImage='';
+  e.target.value='';
+  toast(err.message);
+ }
+});
+
+/* PUBLICAR Y EDITAR PRODUCTOS */
+
+$('productForm').addEventListener('submit',e=>{
+ e.preventDefault();
+
+ const name=$('pName').value.trim();
+ const cat=$('pCategory').value;
+ const price=Number($('pPrice').value.replace(/[^0-9]/g,''));
+ const desc=$('pDescription').value.trim();
+
+ if(!name||!cat||!desc||!Number.isSafeInteger(price)||price<=0){
+  toast('Revisá nombre, categoría, descripción y precio.');
+  return;
+ }
+
+ const wasEdit=!!editId;
+
+ const p={
+  id:editId||`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,
+  nombre:name,
+  categoria:cat,
+  precio,
+  descripcion:desc,
+  imagen:newImage||oldImage,
+  localidad:$('localidad').value,
+  actualizado:new Date().toISOString()
+ };
+
+
+const before=products;
+
+if(wasEdit){
+  products=products.map(x=>
+    String(x.id)===String(editId)?p:x
+  );
+}else{
+  products=[p,...products];
+}
+
+if(!save(keys.products,products)){
+  products=before;
+  return;
+}
+
+resetProduct();
+$('sellPanel').classList.remove('show');
+drawProducts();
+toast(wasEdit?'Publicación actualizada.':'¡Producto publicado correctamente!');
+});
+
+/* VER, EDITAR Y ELIMINAR PRODUCTOS */
+
+$('products').addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+
+  const id=b.dataset.detail||b.dataset.edit||b.dataset.delete;
+  const p=products.find(x=>String(x.id)===String(id));
+  if(!p)return;
+
+  if(b.dataset.detail){
+    $('modalContent').innerHTML=`
+      <h2>${esc(p.nombre)}</h2>
+      ${photoOK(p.imagen)?`<img src="${p.imagen}" alt="${esc(p.nombre)}">`:''}
+      <div class="price">$ ${money(p.precio)}</div>
+      <p>${esc(p.descripcion)}</p>
+      <p class="muted">${esc(p.categoria)} · ${esc(p.localidad||'')}</p>
+      <div class="notice">La compra y los pagos se habilitarán cuando conectemos el sistema de operaciones y cobros.</div>
+    `;
+    $('modal').classList.add('show');
+    return;
+  }
+
+  if(b.dataset.edit){
+    editProduct(p.id);
+    return;
+  }
+
+  if(b.dataset.delete && confirm(`¿Eliminar "${p.nombre}"?`)){
+    const previous=products;
+    products=products.filter(x=>String(x.id)!==String(p.id));
+
+    if(!save(keys.products,products)){
+      products=previous;
+      return;
+    }
+
+    drawProducts();
+    toast('Publicación eliminada.');
+  }
+});
+
+/* MODAL */
+
+$('closeModal').addEventListener('click',()=>{
+  $('modal').classList.remove('show');
+});
+
+$('modal').addEventListener('click',e=>{
+  if(e.target===$('modal')){
+    $('modal').classList.remove('show');
+  }
+});
+
+/* BUSCADOR Y CATEGORÍAS */
+
+$('search').addEventListener('input',drawProducts);
+$('filter').addEventListener('change',drawProducts);
+
+/* CAMBIO DE LOCALIDAD */
+
+$('localidad').addEventListener('change',()=>{
+  $('tituloLocalidad').textContent=$('localidad').value.toUpperCase();
+  drawProducts();
+  drawAllLists();
+});
+
+/* FUNCIONES PARA LAS DEMÁS SECCIONES */
+
+function renderRecords(container,items,fields){
+  const el=$(container);
+
+  if(!items.length){
+    el.innerHTML='<div class="empty">Todavía no hay publicaciones en esta sección.</div>';
+    return;
+  }
+
+  el.innerHTML=items
+    .filter(x=>!x.localidad||x.localidad===$('localidad').value)
+    .map(item=>`
+      <article class="record">
+        <h3>${esc(item.tipo||item.actividad||item.nombre||'Publicación')}</h3>
+        ${fields.map(f=>`
+          <p><strong>${esc(f.label)}:</strong> ${esc(item[f.key]||'')}</p>
+        `).join('')}
+        <small class="muted">${esc(item.localidad||'')}</small>
+        <p><small>${esc(item.fecha||'')}</small></p>
+      </article>
+    `).join('');
+
+  if(!el.innerHTML.trim()){
+    el.innerHTML='<div class="empty">No hay publicaciones para esta localidad.</div>';
+  }
+}
+
+function drawAllLists(){
+  renderRecords('resellerList',resellers,[
+    {key:'nombre',label:'Nombre'},
+    {key:'contacto',label:'Contacto'},
+    {key:'interes',label:'Interés'}
+  ]);
+
+  renderRecords('shippingList',shipping,[
+    {key:'nombre',label:'Nombre'},
+    {key:'desde',label:'Desde'},
+    {key:'hasta',label:'Hasta'},
+    {key:'detalles',label:'Detalles y contacto'}
+  ]);
+
+  renderRecords('jobList',jobs,[
+    {key:'nombre',label:'Nombre'},
+    {key:'actividad',label:'Actividad'},
+    {key:'contacto',label:'Contacto'},
+    {key:'detalles',label:'Descripción'}
+  ]);
+
+  renderRecords('communityList',community,[
+    {key:'nombre',label:'Publicado por'},
+    {key:'mensaje',label:'Aviso'}
+  ]);
+}
+
+/* REGISTRAR INTERÉS PARA REVENDER */
+
+$('resellerForm').addEventListener('submit',e=>{
+  e.preventDefault();
+
+  const item={
+    id:Date.now(),
+    nombre:$('rName').value.trim(),
+    contacto:$('rContact').value.trim(),
+    interes:$('rInterest').value.trim(),
+    localidad:$('localidad').value,
+    fecha:new Date().toLocaleString('es-AR')
+  };
+
+  const previous=resellers;
+  resellers=[item,...resellers];
+
+  if(!save(keys.resellers,resellers)){
+    resellers=previous;
+    return;
+  }
+
+  $('resellerForm').reset();
+  drawAllLists();
+  toast('Interés registrado correctamente.');
+});
+
+/* PUBLICAR ENVÍOS */
+
+$('shippingForm').addEventListener('submit',e=>{
+  e.preventDefault();
+
+  const item={
+    id:Date.now(),
+    tipo:$('sType').value,
+    nombre:$('sName').value.trim(),
+    desde:$('sFrom').value.trim(),
+    hasta:$('sTo').value.trim(),
+    detalles:$('sDetails').value.trim(),
+    localidad:$('localidad').value,
+    fecha:new Date().toLocaleString('es-AR')
+  };
+
+  const previous=shipping;
+  shipping=[item,...shipping];
+
+  if(!save(keys.shipping,shipping)){
+    shipping=previous;
+    return;
+  }
+
+  $('shippingForm').reset();
+  drawAllLists();
+  toast('Envío publicado correctamente.');
+});
+
+/* PUBLICAR TRABAJOS Y SERVICIOS */
+
+$('jobForm').addEventListener('submit',e=>{
+  e.preventDefault();
+
+  const item={
+    id:Date.now(),
+    tipo:$('jType').value,
+    nombre:$('jName').value.trim(),
+    actividad:$('jRole').value.trim(),
+    contacto:$('jContact').value.trim(),
+    detalles:$('jDetails').value.trim(),
+    localidad:$('localidad').value,
+    fecha:new Date().toLocaleString('es-AR')
+  };
+
+  const previous=jobs;
+  jobs=[item,...jobs];
+
+  if(!save(keys.jobs,jobs)){
+    jobs=previous;
+    return;
+  }
+
+  $('jobForm').reset();
+  drawAllLists();
+  toast('Oportunidad publicada correctamente.');
+});
+
+/* COMPARTIR AVISOS EN LA COMUNIDAD */
+
+$('communityForm').addEventListener('submit',e=>{
+  e.preventDefault();
+
+  const item={
+    id:Date.now(),
+    nombre:$('cName').value.trim(),
+    mensaje:$('cText').value.trim(),
+    localidad:$('localidad').value,
+    fecha:new Date().toLocaleString('es-AR')
+  };
+
+  const previous=community;
+  community=[item,...community];
+
+  if(!save(keys.community,community)){
+    community=previous;
+    return;
+  }
+
+  $('communityForm').reset();
+  drawAllLists();
+  toast('Aviso compartido correctamente.');
+});
+
+/* INICIAR LA APLICACIÓN */
+
+$('tituloLocalidad').textContent=$('localidad').value.toUpperCase();
+
+drawProducts();
+drawAllLists();
+
+})();
+</script>
+</body>
+</html>
